@@ -35,6 +35,11 @@ on:
         required: false
         default: 'latest'
         type: string
+      triple:
+        description: "The target triple to use during build and tests."
+        default: ""
+        required: false
+        type: string
       working_directory:
         description: "The working directory to run on."
         default: "."
@@ -69,14 +74,21 @@ jobs:
         env:
           GENERATE_TEST_REPORT: ${{ inputs.generate_test_report }}
           SWIFT_SDK: ${{ inputs.swift_sdk }}
+          TRIPLE: ${{ inputs.triple }}
         run: |
+          # Arguments used across all steps.
+          COMMON_ARGUMENTS="--disable-automatic-resolution"
+
           if [[ "$SWIFT_SDK" != "" ]]; then
             echo "Applying sdk '$SWIFT_SDK'"
-            SWIFT_SDK_ARGUMENT="--swift-sdk '$SWIFT_SDK'"
+            COMMON_ARGUMENTS="$COMMON_ARGUMENTS --swift-sdk '$SWIFT_SDK'"
           fi
 
-          # Arguments used across all steps.
-          COMMON_ARGUMENTS="$SWIFT_SDK_ARGUMENT --disable-automatic-resolution"
+          if [[ "$TRIPLE" != "" ]]; then
+            echo "Applying triple '$TRIPLE'"
+            COMMON_ARGUMENTS="$COMMON_ARGUMENTS --triple '$TRIPLE'"
+          fi
+
           echo "Applying common arguments '$COMMON_ARGUMENTS'"
           echo "common=$COMMON_ARGUMENTS" >> "$GITHUB_OUTPUT"
 
