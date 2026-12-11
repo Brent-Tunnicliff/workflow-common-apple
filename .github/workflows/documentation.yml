@@ -35,19 +35,19 @@ jobs:
   documentation:
     runs-on: macos-26
     steps:
-      - uses: SwiftyLab/setup-swift@v1
+      - uses: SwiftyLab/setup-swift@v1.14.2
 
       - name: List environment variables
         shell: bash
         run: set
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6.1.0
         with:
           ref: ${{ inputs.ref }}
           fetch-depth: ${{ inputs.fetch_depth }}
 
       - name: Setup Pages
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@v6.0.0
 
       - name: Set aruments
         id: arguments
@@ -96,13 +96,13 @@ jobs:
         run: ls -R "$DOCS_OUTPUT_PATH"
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: ${{ env.DOCS_OUTPUT_PATH }}
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v5.0.1
 
       - name: Success
         shell: bash

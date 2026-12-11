@@ -59,14 +59,14 @@ jobs:
       # Setup
       # ---------------------------
 
-      - uses: SwiftyLab/setup-swift@v1
+      - uses: SwiftyLab/setup-swift@v1.14.2
         with:
           sdks: ${{ inputs.sdks }}
           swift-version: ${{ inputs.swift_version }}
       - name: List environment variables
         shell: bash
         run: set
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6.1.0
 
       - name: Set aruments
         id: arguments
@@ -127,14 +127,14 @@ jobs:
 
       - name: Upload test results
         if: ${{ (! inputs.skip_tests) && (inputs.generate_test_report)  && (success() || failure()) }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: test-${{ inputs.runs_on }}-${{ inputs.sdks }}-swift-${{ inputs.swift_version }}
           path: .build/report-swift-testing
           if-no-files-found: error
 
       - name: Test Report
-        uses: dorny/test-reporter@v3
+        uses: dorny/test-reporter@v3.3.1
         if: ${{ (! inputs.skip_tests) && (inputs.generate_test_report) && (success() || failure()) }}
         with:
           name: test-${{ inputs.runs_on }}-${{ inputs.sdks }}-swift-${{ inputs.swift_version }}
@@ -156,4 +156,4 @@ jobs:
       # ---------------------------
 
       - name: Check git status
-        uses: Brent-Tunnicliff/action-git-status@v1
+        uses: Brent-Tunnicliff/action-git-status@v1.0.0
