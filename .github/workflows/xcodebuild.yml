@@ -117,7 +117,7 @@ jobs:
           if-no-files-found: error
 
       - name: Test Report
-        uses: dorny/test-reporter@v3.3.1
+        uses: dorny/test-reporter@v3.3.3
         if: ${{ (! inputs.skip_tests)  && (success() || failure()) }}
         with:
           name: test-${{ inputs.platform }}-${{ inputs.simulator_version }}

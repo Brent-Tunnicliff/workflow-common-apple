@@ -15,13 +15,13 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'
         - 'brent-tunnicliff/action-git-status@v1.0.0'
-        - 'dorny/test-reporter@v3.3.1'
+        - 'dorny/test-reporter@v3.3.3'
         - 'swiftylab/setup-swift@v1.14.2'
     '.github/workflows/xcodebuild.yml':
         - 'actions/upload-artifact@v7.0.2'
         - 'brent-tunnicliff/action-git-status@v1.0.0'
         - 'brent-tunnicliff/action-setup-apple@v1.0.1'
-        - 'dorny/test-reporter@v3.3.1'
+        - 'dorny/test-reporter@v3.3.3'
 dependencies:
     'actions/checkout@v6':
         ref: 'v6'
@@ -78,9 +78,9 @@ dependencies:
         commit: 'sha1-0d7d0b443b47650ee8bb0de4316aa5deb7d0f572'
         owner_id: 14085755
         repo_id: 1034455302
-    'dorny/test-reporter@v3.3.1':
-        ref: 'v3.3.1'
-        commit: 'sha1-cfe4f467e06cc05e761e95598cef167f4cdde525'
+    'dorny/test-reporter@v3.3.3':
+        ref: 'v3.3.3'
+        commit: 'sha1-14de1c42f731ff496d1e7aab59552145f4d84f13'
         owner_id: 1588572
         repo_id: 300422142
     'swiftylab/setup-swift@v1.14.2':
